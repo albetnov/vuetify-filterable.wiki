@@ -67,3 +67,52 @@
     - label (string): The label associated with the filter.
     - id (string): The identifier for the custom filter.
     - These functions provide flexibility for creating various types of filters with specific configurations to suit your filtering needs. The parameters and options allow for customization and fine-tuning of each filter type.
+
+## Examples
+
+Certainly! Here are examples of how to use the Builder API functions without the `Filter` interface:
+
+1. **Text Filter with Allowed Operators and Number-Only Option:**
+
+```typescript
+text('productName', 'Product Name', { allowedOperators: ['eq', 'contains'], numberOnly: true });
+```
+
+2. **Number Range Filter with Allowed Operators:**
+
+```typescript
+range('price', 'Price Range', { allowedOperators: ['eq', 'gt', 'lt'] });
+```
+
+3. **Confirmation Filter with Custom Labels:**
+
+```typescript
+confirmation('isConfirmed', 'Confirmation', { labels: ['Confirmed', 'Not Confirmed'] });
+```
+
+4. **Date Filter with Date Range Option:**
+
+```typescript
+date('orderDate', 'Order Date', { isRange: true });
+```
+
+5. **Choice Filter with Multiple Selection and Allowed Operators:**
+
+```typescript
+choice('category', 'Categories', {
+  entries: [
+    { value: 'electronics', label: 'Electronics' },
+    { value: 'clothing', label: 'Clothing' },
+    // ...
+  ],
+  allowedOperators: ['eq', 'neq'],
+});
+```
+
+6. **Custom Filter:**
+
+```typescript
+custom('customField', 'Custom Filter', 'customFilterId');
+```
+
+These examples demonstrate how to use the Builder API functions directly to create various types of filters with specific configurations.
