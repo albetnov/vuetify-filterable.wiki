@@ -28,6 +28,9 @@ The `Filter` interface is used to define filter configurations for various types
 
 - `itemLabels` (array of two strings or `'confirmation'`, required for `'boolean'` type): Specifies labels for the boolean filter. If set to `'confirmation'`, it indicates a confirmation filter.
 
+- `defaultValue` (object of default values associated with filter operators, optional): An object with keys of `opr` and `val` associated to `type`.
+
+
 ## Examples
 
 ### Select Filter
@@ -38,11 +41,11 @@ The `Filter` interface is used to define filter configurations for various types
   field: 'category',
   type: 'select',
   entries: [
-    { value: 'electronics', label: 'Electronics' },
-    { value: 'clothing', label: 'Clothing' },
+    { key: 'electronics', label: 'Electronics' },
+    { key: 'clothing', label: 'Clothing' },
     // ...
   ],
-  operators: ['equals', 'not-equals', 'contains'],
+  operators: ['eq', 'neq', 'contains'],
 }
 ```
 
@@ -75,6 +78,20 @@ The `Filter` interface is used to define filter configurations for various types
   label: 'Date Range',
   field: 'dateRange',
   type: 'date-range',
+}
+```
+
+### String with Default Value
+
+```typescript
+{
+  label: "Location"
+  field: "location"
+  type: "string"
+  defaultValue: {
+    opr: "eq", // refer to "type" operators.
+    val: "City A"
+  }
 }
 ```
 
